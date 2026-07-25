@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>  </title>
+  <link rel="stylesheet" href="./index.css" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Cairo Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@200..800&family=El+Messiri:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Kufam:ital,wght@0,400..900;1,400..900&family=Lalezar&family=Lemonada:wght@300..700&family=Noto+Kufi+Arabic:wght@100..900&family=Noto+Naskh+Arabic:wght@400..700&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+<div class="nav-right">
+  <div class="logo">
+    <img src="./logo.png" alt="شعار عشيرة آل كبة" class="logo-img" />
+  </div>
+</div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#" class="active">الرئيسية</a>
+        <a href="#history"> تاريخ العشيرة </a>
+        <a href="#news-events">أخبار ومناسبات العشيرة</a>
+        <a href="#tree-header"> شجرة النسب </a>
+        <a href="#leaders"> وجهاء العشيرة </a>
+        <a href="#contact"> معلومات التواصل </a>
+      </nav>
+
+      <div class="nav-left">
+        <a href="#news-events" class="btn-news-nav">
+          <i class="fa-regular fa-newspaper"></i>
+          <span>آخر الأخبار</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+<section class="hero-section">
+  <!-- Hero Image Layer -->
+  <div class="hero-bg-container">
+    <img src="./hero1.jpg" alt="عشيرة آل كبة" class="hero-img" />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-container">
+
+        <!-- Content Area -->
+    <div class="hero-content">
+      <span class="welcome-badge"> حياكم الله في رحاب العزة والشموخ </span>
+      <h1 class="hero-title"> آل كبة</h1>
+      <div class="divider">
+        <span>◆</span>
+      </div>
+      <p class="hero-description">
+        أصالة الماضي، وفخر الحاضر，
+        نسير على نهج الآباء والأجداد，
+        ونبني مستقبلاً يليق بتاريخنا.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#news-events" class="btn btn-primary">
+          <span>آخر الأخبار</span>
+          <i class="fa-solid fa-chevron-left"></i>
+        </a>
+        <a href="#history" class="btn btn-secondary"> تاريخ العشيرة </a>
+      </div>
+    </div>
+    <!-- Stats Card - تم رفعه ليكون أول عنصر يظهر أفقياً -->
+<div class="stats-card">
+  <div class="stat-item">
+    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+    <div class="stat-info">
+      <span class="stat-number" data-target="4500">0</span>
+      <span class="stat-label">أبناء العشيرة</span>
+    </div>
+  </div>
+
+  <div class="stat-item">
+    <div class="stat-icon"><i class="fa-regular fa-newspaper"></i></div>
+    <div class="stat-info">
+      <span class="stat-number" data-target="150">0</span>
+      <span class="stat-label">خبر منشور</span>
+    </div>
+  </div>
+
+  <div class="stat-item">
+    <div class="stat-icon"><i class="fa-solid fa-location-dot"></i></div>
+    <div class="stat-info">
+      <span class="stat-number" data-target="12">0</span>
+      <span class="stat-label">مدينة وقرية</span>
+    </div>
+  </div>
+
+  <div class="stat-item">
+    <div class="stat-icon"><i class="fa-regular fa-calendar-days"></i></div>
+    <div class="stat-info">
+      <span class="stat-number" data-target="100">0</span>
+      <span class="stat-label">مناسبة</span>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+<!-- ==========================================
+     قسم أخبار ومناسبات العشيرة (مدمج ومقرب للهيرو)
+     ========================================== -->
+<section class="news-section" id="news-events">
+  <div class="news-container">
+    <div class="news-list">
+      
+      <!-- 1. مناسبة -->
+<article class="news-card-compact">
+  <div class="news-thumb">
+    <!-- جعل الصورة رابطاً -->
+    <a href="news-details.html?id=2">
+      <img src="https://www.janabitribe.org/Proadmin/Uploaded/wcybWC518309272_759939603207011_7414743465022404998_n.jpg?width=600&height=400&mode=crop" alt="تعزية" class="news-img" />
+    </a>
+    <span class="news-badge badge-event">مناسبة</span>
+  </div>
+  <div class="news-body">
+    <div class="news-top">
+      <span class="news-date"><i class="fa-regular fa-calendar"></i> 19 تموز 2026</span>
+      <!-- جعل العنوان رابطاً -->
+      <h3 class="news-title">
+        <a href="news-details.html?id=2" style="color: inherit; text-decoration: none;">
+          مجلس العشائر السنوي لتكريم أبناء العشيرة المتفوقين في التعليم
+        </a>
+      </h3>
+    </div>
+    <div class="news-bottom">
+      <!-- زر المزيد -->
+      <a href="news-details.html?id=2" class="news-more">المزيد <i class="fa-solid fa-angle-left"></i></a>
+      <div class="news-stats">
+        <span class="stat-btn"><i class="fa-regular fa-heart"></i> <span id="like-2">89</span></span>
+        <span class="stat-btn"><i class="fa-regular fa-comment"></i> <span id="comment-2">34</span></span>
+      </div>
+    </div>
+  </div>
+</article>
+      <!-- 2. تعزية ووفاة -->
+<article class="news-card-compact">
+  <div class="news-thumb">
+    <!-- جعل الصورة رابطاً -->
+    <a href="news-details.html?id=2">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYVuZQGotAXq42pOgtfhQn6M85s1vWtnRG-ghYmtAA3A&s" alt="تعزية" class="news-img" />
+    </a>
+    <span class="news-badge badge-condolence">تعزية</span>
+  </div>
+  <div class="news-body">
+    <div class="news-top">
+      <span class="news-date"><i class="fa-regular fa-calendar"></i> 19 تموز 2026</span>
+      <!-- جعل العنوان رابطاً -->
+      <h3 class="news-title">
+        <a href="news-details.html?id=2" style="color: inherit; text-decoration: none;">
+          مجلس فاتحة المغفور له عميد آل كبة محمد سعيد كبة
+        </a>
+      </h3>
+    </div>
+    <div class="news-bottom">
+      <!-- زر المزيد -->
+      <a href="news-details.html?id=2" class="news-more">المزيد <i class="fa-solid fa-angle-left"></i></a>
+      <div class="news-stats">
+        <span class="stat-btn"><i class="fa-regular fa-heart"></i> <span id="like-2">89</span></span>
+        <span class="stat-btn"><i class="fa-regular fa-comment"></i> <span id="comment-2">34</span></span>
+      </div>
+    </div>
+  </div>
+</article>
+
+      <!-- 3. خبر عام -->
+
+      <article class="news-card-compact">
+  <div class="news-thumb">
+    <!-- جعل الصورة رابطاً -->
+    <a href="news-details.html?id=2">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXIr368e0kCJ66kmaX2o-HUDz9R_4LMp4Q4b0f_zuvupbhQMkyR29bsFQ&s=10" alt="تعزية" class="news-img" />
+    </a>
+    <span class="news-badge badge-news">خبر</span>
+  </div>
+  <div class="news-body">
+    <div class="news-top">
+      <span class="news-date"><i class="fa-regular fa-calendar"></i> 19 تموز 2026</span>
+      <!-- جعل العنوان رابطاً -->
+      <h3 class="news-title">
+        <a href="news-details.html?id=2" style="color: inherit; text-decoration: none;">
+          افتتاح صندوق التكافل الاجتماعي لأبناء العشيرة
+        </a>
+      </h3>
+    </div>
+    <div class="news-bottom">
+      <!-- زر المزيد -->
+      <a href="news-details.html?id=2" class="news-more">المزيد <i class="fa-solid fa-angle-left"></i></a>
+      <div class="news-stats">
+        <span class="stat-btn"><i class="fa-regular fa-heart"></i> <span id="like-2">89</span></span>
+        <span class="stat-btn"><i class="fa-regular fa-comment"></i> <span id="comment-2">34</span></span>
+      </div>
+    </div>
+  </div>
+</article>
+
+    </div>
+  </div>
+</section>
+
+<section class="history-section" id="history">
+    <div class="container">
+
+        <div class="section-header">
+            <span class="section-subtitle">من الماضي إلى الحاضر</span>
+            <h2 id="history">تاريخ العشيرة</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-year">1850</span>
+                    <h3>بداية النسب</h3>
+                    <p>
+                        تعود جذور العشيرة إلى أصول عربية عريقة، وقد استوطنت
+                        مناطق جنوب العراق منذ عشرات السنين.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-year">1915</span>
+                    <h3>الاستقرار</h3>
+                    <p>
+                        توسعت العشيرة في عدة مناطق وأصبحت من العشائر المعروفة
+                        بمواقفها الاجتماعية والوطنية.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-year">1958</span>
+                    <h3>الشخصيات البارزة</h3>
+                    <p>
+                        برز العديد من أبناء العشيرة في المجالات الدينية
+                        والعلمية والعسكرية والاجتماعية.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-year">الوقت الحالي</span>
+                    <h3>امتداد العشيرة</h3>
+                    <p>
+                        تنتشر العشيرة اليوم في مختلف محافظات العراق
+                        وخارجه، مع المحافظة على الإرث والقيم الأصيلة.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="family-tree">
+  <div class="tree-header" id="tree-header">
+    <h2>شجرة النسب</h2>
+    <p>تسلسل أبناء العشيرة عبر الأجيال</p>
+  </div>
+
+  <div class="tree">
+    <div class="generation root">
+      <div class="person main">الحاج علي كبة</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <div class="generation">
+      <div class="person">محمد</div>
+      <div class="person">حسن</div>
+      <div class="person">أحمد</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <div class="generation">
+      <div class="person">علي</div>
+      <div class="person">حسين</div>
+      <div class="person">عباس</div>
+      <div class="person">يوسف</div>
+      <div class="person">مصطفى</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <div class="generation">
+      <div class="person">عمر</div>
+      <div class="person">سجاد</div>
+      <div class="person">كرار</div>
+    </div>
+  </div>
+</section>
+
+<section class="leaders-section">
+
+    <div class="section-header" id="leaders">
+        <span class="section-subtitle">أعلام العشيرة</span>
+        <h2>وجهاء وشخصيات العشيرة</h2>
+        <div class="section-divider"></div>
+    </div>
+
+    <div class="leaders-container">
+
+        <!-- Card -->
+        <div class="leader-card">
+
+            <div class="leader-img">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYVuZQGotAXq42pOgtfhQn6M85s1vWtnRG-ghYmtAA3A&s" alt="">
+            </div>
+
+            <div class="leader-content">
+
+                <span class="leader-position">
+                    شيخ عموم العشيرة
+                </span>
+
+                <h3>المغفور له عميد آل كبة محمد سعيد كبة</h3>
+
+                <p>
+                    يُعد من أبرز وجهاء العشيرة، عُرف بالحكمة والإصلاح
+                    والسعي الدائم في خدمة أبناء العشيرة وتعزيز روح
+                    المحبة والتكاتف بينهم.
+                </p>
+
+                <div class="leader-info">
+
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        بغداد
+                    </span>
+
+                    <span>
+                        <i class="fas fa-award"></i>
+                        شخصية اجتماعية
+                    </span>
+
+                    <span>
+                        <i class="fas fa-users"></i>
+                        مجلس العشيرة
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card -->
+
+        <div class="leader-card">
+
+            <div class="leader-img">
+                <img src="https://upload.wikimedia.org/wikipedia/ar/a/a0/M_H_Kubba.png" alt="">
+            </div>
+
+            <div class="leader-content">
+
+                <span class="leader-position">
+                    وجيه العشيرة
+                </span>
+
+                <h3> محمد حسن عبدالقادر كبة </h3>
+
+                <p>
+                    ساهم في إصلاح ذات البين وتمثيل العشيرة في العديد من
+                    المناسبات الاجتماعية والوطنية.
+                </p>
+
+                <div class="leader-info">
+
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        النجف
+                    </span>
+
+                    <span>
+                        <i class="fas fa-handshake"></i>
+                        الإصلاح
+                    </span>
+
+                    <span>
+                        <i class="fas fa-star"></i>
+                        وجيه العشيرة
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="contact-section">
+
+    <div class="section-header" id="contact">
+        <span class="section-subtitle">نحن هنا لخدمتكم</span>
+        <h2>تواصل معنا</h2>
+        <div class="section-divider"></div>
+    </div>
+
+    <form class="contact-card" id="contactForm">
+
+        <div class="input-group">
+            <input type="text" placeholder="الاسم الكامل" required>
+        </div>
+
+        <div class="input-group">
+            <input type="number" placeholder="رقم التواصل" required>
+        </div>
+
+        <div class="input-group">
+            <textarea rows="6" placeholder="اكتب رسالتك..." required></textarea>
+        </div>
+
+        <button type="submit" class="contact-btn">
+            إرسال الرسالة
+        </button>
+
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-circle-check"></i>
+            تم إرسال رسالتكم بنجاح، وسيتم التواصل معكم في أقرب وقت.
+        </div>
+
+    </form>
+</section>
+
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-logo">
+            <h3>آل كبة</h3>
+            <p>
+                موقع رسمي يوثق تاريخ عشيرة آل كبة ويجمع أبناءها
+                ويحفظ إرثها للأجيال القادمة.
+            </p>
+        </div>
+
+        <div class="footer-links">
+
+            <a href="#about">نبذة</a>
+            <a href="#history">التاريخ</a>
+            <a href="#tree-header">شجرة النسب</a>
+            <a href="#leaders">الوجهاء</a>
+            <a href="#news">المستجدات</a>
+            <a href="#contact">تواصل معنا</a>
+
+        </div>
+
+        <div class="footer-social">
+
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 جميع الحقوق محفوظة | عشيرة آل كبة
+
+        <span>
+            تم التصميم بواسطة
+            <strong>Hussein Ali</strong>
+        </span>
+
+    </div>
+
+</footer>
+
+
+  <script src="./index.js"></script>
+</body>
+</html>

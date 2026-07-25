@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">تفاصيل الخبر | عشيرة آل كبة</title>
+  
+  <!-- الخطوط والأيقونات -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================
+       1. المتغيرات والأساسيات (مأخوذة من الهوية الملكية)
+       ========================================== */
+    :root {
+      --bg-dark: #0a0c0e;
+      --bg-card: rgba(18, 22, 25, 0.9);
+      --bg-input: rgba(10, 12, 14, 0.85);
+      --gold-primary: #cba153;
+      --gold-hover: #b88e42;
+      --gold-border: rgba(203, 161, 83, 0.3);
+      --text-main: #ffffff;
+      --text-muted: #a0a5ab;
+      --font-family: 'Changa', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      direction: rtl;
+      overflow-x: hidden;
+      padding-bottom: 50px;
+    }
+
+    /* ==========================================
+       2. الحاوية والكارت الرئيسي للمنشور
+       ========================================== */
+    .post-container {
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    /* زر العودة الأنيق */
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+      color: var(--gold-primary);
+      border-color: var(--gold-primary);
+      background: rgba(203, 161, 83, 0.1);
+      transform: translateX(4px);
+    }
+
+    /* كارت المنشور المصمم كبوست سوشيال ميديا فاخر */
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+    }
+
+    /* هيدر المنشور (معلومات العشيرة والتاغ) */
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .post-author-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-primary);
+      padding: 2px;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .author-details h4 {
+      font-size: 16px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .news-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .news-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-event { background: var(--gold-primary); color: #000; }
+    .badge-condolence { background: #2a2d32; color: #e1e4e8; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .badge-news { background: #1e6b45; color: #fff; }
+
+    /* عنوان ونص المنشور */
+    .post-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold-primary);
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .post-content {
+      color: #e1e4e8;
+      font-size: 16px;
+      line-height: 1.9;
+      margin-bottom: 25px;
+    }
+
+    /* الصورة الرئيسية للمنشور */
+    .post-img-wrapper {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(203, 161, 83, 0.2);
+      margin-bottom: 25px;
+      background: #000;
+    }
+
+    .post-main-img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ==========================================
+       3. قسم التعليقات والأزرار
+       ========================================== */
+    .comments-section {
+      margin-top: 35px;
+      border-top: 1px solid rgba(203, 161, 83, 0.2);
+      padding-top: 25px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .section-title i {
+      color: var(--gold-primary);
+    }
+
+    /* نموذج كتابة التعليق (Form) */
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 35px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .comment-input, 
+    .comment-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .comment-input:focus, 
+    .comment-textarea:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px rgba(203, 161, 83, 0.25);
+    }
+
+    .comment-textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* زر الإرسال الفاخر بالذهبي */
+    .btn-submit-comment {
+      align-self: flex-start;
+      background: var(--gold-primary);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(203, 161, 83, 0.2);
+      color: #fff;
+    }
+
+    .btn-submit-comment:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(203, 161, 83, 0.35);
+    }
+
+    /* قائمة عرض التعليقات */
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comment-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-right: 3px solid var(--gold-primary); /* إطار جانبي ذهبي يعطي فخامة */
+      border-radius: 8px 12px 12px 8px;
+      padding: 14px 18px;
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    .comment-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      color: var(--gold-primary);
+      font-size: 14px;
+    }
+
+.comment-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.comment-time i {
+  color: var(--gold-primary);
+  font-size: 10px;
+}
+
+    .comment-text {
+      color: #d1d5db;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================
+       4. التجاوب مع الموبايل (< 768px)
+/* ==========================================
+   التجاوب مع شاشات الموبايل (< 768px) - خطوط مصغرة ومرتبة
+   ========================================== */
+@media (max-width: 768px) {
+  .post-container {
+    margin: 15px auto;
+    padding: 0 10px;
+  }
+
+  /* زر العودة */
+  .btn-back {
+    font-size: 12px;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+  }
+
+  /* كارت المنشور */
+  .post-card {
+    padding: 15px 12px;
+    border-radius: 12px;
+  }
+
+  /* الهيدر وشعار العشيرة */
+  .author-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .author-details h4 {
+    font-size: 13px;
+  }
+
+  .news-date {
+    font-size: 10px;
+  }
+
+  .news-badge {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+
+  /* عنوان المنشور */
+  .post-title {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  /* نص المنشور */
+  .post-content {
+    font-size: 12.5px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  /* الصورة الرئيسية */
+  .post-main-img {
+    max-height: 240px;
+  }
+
+  /* قسم التعليقات */
+  .comments-section {
+    margin-top: 20px;
+    padding-top: 15px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  /* نموذج التعليق */
+  .comment-form {
+    padding: 12px;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .input-label {
+    font-size: 11px;
+  }
+
+  .comment-input, 
+  .comment-textarea {
+    font-size: 12px;
+    padding: 9px 12px;
+    border-radius: 6px;
+  }
+
+  .comment-textarea {
+    min-height: 70px;
+  }
+
+  .btn-submit-comment {
+    width: 100%;
+    justify-content: center;
+    font-size: 12px;
+    padding: 9px 16px;
+    border-radius: 6px;
+  }
+
+  /* كارت التعليق */
+  .comment-item {
+    padding: 10px 12px;
+  }
+
+  .comment-author {
+    font-size: 12px;
+  }
+
+  .comment-time {
+    font-size: 9.5px;
+  }
+
+  .comment-text {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <div class="post-container">
+    <!-- زر العودة -->
+    <a href="index.html" class="btn-back">
+      <i class="fa-solid fa-arrow-right"></i> العودة للرئيسية
+    </a>
+
+    <!-- كارت المنشور الرئيسي -->
+    <article class="post-card">
+      
+      <!-- الهيدر والمعلومات -->
+      <div class="post-header">
+        <div class="post-author-info">
+          <!-- شعار العشيرة -->
+          <div class="author-details">
+            <h4>عشيرة آل كبة</h4>
+            <span id="newsDate" class="news-date"><i class="fa-regular fa-calendar"></i> ---</span>
+          </div>
+        </div>
+        <span id="newsBadge" class="news-badge">---</span>
+      </div>
+
+      <!-- عنوان المنشور -->
+      <h1 id="newsTitle" class="post-title">جاري تحميل الخبر...</h1>
+
+      <!-- الصورة (تختفي إذا لم تكن موجودة) -->
+      <div id="imgWrapper" class="post-img-wrapper" style="display: none;">
+        <img id="newsImg" src="" class="post-main-img" alt="صورة الخبر">
+      </div>
+
+      <!-- محتوى الخبر -->
+      <div id="newsContent" class="post-content">
+        <!-- النص يتغير ديناميكياً -->
+      </div>
+
+      <!-- قسم التعليقات والتفاعل -->
+      <section class="comments-section">
+        <h3 class="section-title">
+          <i class="fa-regular fa-comments"></i> التعليقات والمشاركات
+        </h3>
+        <div id="commentsList" class="comments-list">
+          <!-- تضاف التعليقات هنا -->
+        </div>
+        <!-- نموذج الإضافة -->
+        <form id="commentForm" class="comment-form">
+          <div class="input-group">
+            <span class="input-label">الاسم الكامل</span>
+            <input type="text" id="userName" class="comment-input" placeholder="اكتب اسمك هنا..." required>
+          </div>
+          <div class="input-group">
+            <span class="input-label">التعليق أو التعزية</span>
+            <textarea id="userComment" class="comment-textarea" placeholder="اكتب تعليقك هنا..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit-comment">
+            <i class="fa-solid fa-paper-plane"></i> إرسال التعليق
+          </button>
+        </form>
+
+        <!-- قائمة التعليقات -->
+
+      </section>
+
+    </article>
+  </div>
+
+  <script>
+    // 1. قاعدة بيانات الأخبار
+    const newsData = {
+      "1": {
+        title: "افتتاح المركز الثقافي الجديد العائد لعشيرة آل كبة",
+        badge: "مناسبة",
+        badgeClass: "badge-event",
+        date: "20 تموز 2026",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXIr368e0kCJ66kmaX2o-HUDz9R_4LMp4Q4b0f_zuvupbhQMkyR29bsFQ&s=10",
+        content: "<p>تم بعون الله تعالى افتتاح المركز الثقافي الجديد بحضور عدد من وجهاء وشيوخ وشخصيات العشيرة، ويهدف المركز لتطوير المهارات وتوثيق التاريخ والحفاظ على نهج الآباء والأجداد.</p>"
+      },
+      "2": {
+        title: "مجلس فاتحة المغفور له عميد آل كبة محمد سعيد كبة",
+        badge: "تعزية",
+        badgeClass: "badge-condolence",
+        date: "19 تموز 2026",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYVuZQGotAXq42pOgtfhQn6M85s1vWtnRG-ghYmtAA3A&s", // خبر بدون صورة
+        content: "<p>إنا لله وإنا إليه راجعون. يقام مجلس الفاتحة على روح المغفور له المرحوم محمد سعيد كبة في جامع العطيفية ابتداءً من اليوم ولمدة ثلاثة أيام، نسأل الله أن يتغمده بواسع رحمته ويسكنه فسيح جناته.</p>"
+      },
+      "3": {
+        title: "إقامة الملتقى السنوي العام لأبناء وعوائل الأسر",
+        badge: "مناسبة",
+        badgeClass: "badge-event",
+        date: "18 تموز 2026",
+        img: "",
+        content: "<p>أقيم مساء اليوم الملتقى السنوي العام بحضور جمع غفير من الأهل والأقارب، حيث تضمن اللقاء كلمة الترحيب ومناقشة البرامج الاجتماعية والخدمية القادمة وسط أجواء من المودة والتآلف.</p>"
+      }
+    };
+
+    // 2. قراءة id من URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const newsId = urlParams.get('id') || "1";
+
+    // 3. عرض البيانات في الصفحة
+    const currentNews = newsData[newsId];
+
+    if (currentNews) {
+      document.getElementById('pageTitle').innerText = `${currentNews.title} | عشيرة آل كبة`;
+      document.getElementById('newsTitle').innerText = currentNews.title;
+      document.getElementById('newsBadge').innerText = currentNews.badge;
+      document.getElementById('newsBadge').className = `news-badge ${currentNews.badgeClass}`;
+      document.getElementById('newsDate').innerHTML = `<i class="fa-regular fa-calendar"></i> ${currentNews.date}`;
+      document.getElementById('newsContent').innerHTML = currentNews.content;
+
+      // إظهار الصورة إذا كانت موجودة، أو إخفاؤها لمنع تشوه التصميم
+      if (currentNews.img && currentNews.img.trim() !== "") {
+        document.getElementById('newsImg').src = currentNews.img;
+        document.getElementById('imgWrapper').style.display = "block";
+      } else {
+        document.getElementById('imgWrapper').style.display = "none";
+      }
+    }
+
+    // 4. نظام التعليقات الحية
+// 4. نظام التعليقات الحية مع التاريخ والوقت
+document.getElementById('commentForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const nameInput = document.getElementById('userName');
+  const commentInput = document.getElementById('userComment');
+  const commentsList = document.getElementById('commentsList');
+
+  if (nameInput.value.trim() && commentInput.value.trim()) {
+    
+    // استخراج الوقت والتاريخ الحالي بشكل أنيق باللغة العربية
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString('ar-IQ', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+    const formattedTime = now.toLocaleTimeString('ar-IQ', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+
+    const fullTimeStamp = `${formattedDate} - ${formattedTime}`;
+
+    // إنشاء كارت التعليق
+    const newComment = document.createElement('div');
+    newComment.className = 'comment-item';
+    newComment.innerHTML = `
+      <div class="comment-header">
+        <span class="comment-author">${nameInput.value.trim()}</span>
+        <span class="comment-time"><i class="fa-regular fa-clock"></i> ${fullTimeStamp}</span>
+      </div>
+      <div class="comment-text">${commentInput.value.trim()}</div>
+    `;
+
+    // إضافته بأعلى القائمة
+    commentsList.prepend(newComment);
+
+    // مسح المدخلات بعد الإرسال
+    nameInput.value = '';
+    commentInput.value = '';
+  }
+});
+  </script>
+</body>
+</html>
